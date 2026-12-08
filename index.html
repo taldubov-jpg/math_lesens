@@ -28,10 +28,22 @@
         sessionStorage.setItem('mb_gads_lead_' + eid, '1');
         gtag('event', 'conversion', { send_to: 'AW-17949331011/pkeeCNKqvscdEMOc9O5C', value: 100, currency: 'ILS', transaction_id: eid });
       }
+      // Visit came from a Google ad: remember it for this tab, so WhatsApp messages say so.
+      if (p.get('gclid') || p.get('gbraid') || p.get('wbraid') || (p.get('utm_source') || '').toLowerCase() === 'google') sessionStorage.setItem('mb_src_google', '1');
     } catch (e) {}
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
-      if (!a || sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
+      if (!a) return;
+      try {
+        if (sessionStorage.getItem('mb_src_google')) {
+          var u = new URL(a.href), t = u.searchParams.get('text') || 'היי, אני רוצה שיעור היכרות';
+          if (t.indexOf('גוגל') < 0) {
+            t = /^היי,\s*אני/.test(t) ? t.replace(/^היי,\s*/, 'היי, הגעתי מגוגל ו') : 'הגעתי מגוגל. ' + t;
+            a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t);
+          }
+        }
+      } catch (e2) {}
+      if (sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
       sessionStorage.setItem('mb_gads_wa', '1');
       gtag('event', 'conversion', { send_to: 'AW-17949331011/h3_QCNWqvscdEMOc9O5C', value: 50, currency: 'ILS' });
     }, true);
@@ -2871,7 +2883,8 @@ src="https://www.facebook.com/tr?id=1651905856154869&ev=PageView&noscript=1"
             document.getElementById('wacClose').addEventListener('click', close);
             document.getElementById('wacSkip').addEventListener('click', function(){ close(); open(state.href); });
             document.getElementById('wacGo').addEventListener('click', function(){
-                var lines = ['היי, אני רוצה שיעור היכרות.'];
+                var fromGoogle = false; try { fromGoogle = !!sessionStorage.getItem('mb_src_google'); } catch (e) {}
+                var lines = [fromGoogle ? 'היי, הגעתי מגוגל ואני רוצה שיעור היכרות.' : 'היי, אני רוצה שיעור היכרות.'];
                 if (state.grade != null) lines.push(GRADES[state.grade] === 'אחר' ? 'השלמות / אחר.' : 'כיתה ' + GRADES[state.grade] + '.');
                 if (state.hour != null) lines.push('נוח לי שתתקשרו בין ' + HOURS[state.hour][0] + ':00 ל־' + HOURS[state.hour][1] + ':00.');
                 var url = state.href.split('?')[0] + '?text=' + encodeURIComponent(lines.join('\n'));

@@ -31,11 +31,27 @@ src="https://www.facebook.com/tr?id=1651905856154869&ev=PageView&noscript=1"
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-17949331011');
+  (function () { // visit came from a Google ad (here or on the home page): WhatsApp messages say so
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('gclid') || p.get('gbraid') || p.get('wbraid') || (p.get('utm_source') || '').toLowerCase() === 'google') sessionStorage.setItem('mb_src_google', '1');
+    } catch (e) {}
+  })();
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
-    if (!a || sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
-      sessionStorage.setItem('mb_gads_wa', '1');
-      gtag('event', 'conversion', { send_to: 'AW-17949331011/h3_QCNWqvscdEMOc9O5C', value: 50, currency: 'ILS' });
+    if (!a) return;
+    try {
+      if (sessionStorage.getItem('mb_src_google')) {
+        var u = new URL(a.href), t = u.searchParams.get('text') || 'היי, אני רוצה שיעור היכרות';
+        if (t.indexOf('גוגל') < 0) {
+          t = /^היי,\s*אני/.test(t) ? t.replace(/^היי,\s*/, 'היי, הגעתי מגוגל ו') : 'הגעתי מגוגל. ' + t;
+          a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t);
+        }
+      }
+    } catch (e2) {}
+    if (sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
+    sessionStorage.setItem('mb_gads_wa', '1');
+    gtag('event', 'conversion', { send_to: 'AW-17949331011/h3_QCNWqvscdEMOc9O5C', value: 50, currency: 'ILS' });
   }, true);
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
