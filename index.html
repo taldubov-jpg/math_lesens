@@ -10,33 +10,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Gveret+Levin&display=swap">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17941073605"></script>
+<!-- Google tag (gtag.js) — Google Ads account 988-239-6823 = AW-17949331011.
+     AW-17941073605 is an older account; kept configured, it gets no conversions. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17949331011"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'AW-17941073605');
   gtag('config', 'AW-17949331011');
-</script>
-
-<script>
-gtag('event', 'conversion', {'send_to': 'AW-17941073605/5HZmCO2v6fUbEMWd_OpC'});
-</script>
-
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') { window.location = url; }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-17941073605/oopDCMv86fUbEMWd_OpC',
-      'value': 1.0,
-      'currency': 'ILS',
-      'event_callback': callback
-  });
-  return false;
-}
+  gtag('config', 'AW-17941073605');
+  // Google Ads conversions. Lead: the CRM redirects back with ?submitted=1&eid=<id>
+  // (eid = transaction_id, so a reload never counts twice). WhatsApp: any wa.me click.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), eid = p.get('eid');
+      if (p.get('submitted') === '1' && eid && !sessionStorage.getItem('mb_gads_lead_' + eid)) {
+        sessionStorage.setItem('mb_gads_lead_' + eid, '1');
+        gtag('event', 'conversion', { send_to: 'AW-17949331011/pkeeCNKqvscdEMOc9O5C', value: 100, currency: 'ILS', transaction_id: eid });
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (!a || sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
+      sessionStorage.setItem('mb_gads_wa', '1');
+      gtag('event', 'conversion', { send_to: 'AW-17949331011/h3_QCNWqvscdEMOc9O5C', value: 50, currency: 'ILS' });
+    }, true);
+  })();
 </script>
 
 <!-- Meta Pixel Code -->

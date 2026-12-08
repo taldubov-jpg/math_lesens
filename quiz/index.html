@@ -24,6 +24,20 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1651905856154869&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Google tag — Google Ads 988-239-6823. Lead conversion fires on quiz-form success (below). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17949331011"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17949331011');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a || sessionStorage.getItem('mb_gads_wa')) return; // one WhatsApp conversion per visit
+      sessionStorage.setItem('mb_gads_wa', '1');
+      gtag('event', 'conversion', { send_to: 'AW-17949331011/h3_QCNWqvscdEMOc9O5C', value: 50, currency: 'ILS' });
+  }, true);
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* ═══════════════ Design system ═══════════════ */
@@ -1174,7 +1188,7 @@ src="https://www.facebook.com/tr?id=1651905856154869&ev=PageView&noscript=1"
       try {
         // A repeat submission is not a new lead — the CRM didn't send it to Meta, so neither does the browser.
         if (typeof window.fbq === 'function' && !result.duplicate) window.fbq('track', 'Lead', {}, leadEventId ? { eventID: leadEventId } : undefined);
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { event_category: 'quiz' });
+        if (typeof window.gtag === 'function' && !result.duplicate) window.gtag('event', 'conversion', { send_to: 'AW-17949331011/pkeeCNKqvscdEMOc9O5C', value: 100, currency: 'ILS', transaction_id: leadEventId || undefined });
         if (window.MathBoostTracking) window.MathBoostTracking.track('quiz_lead_submit_success', { quiz_session_id: quizSessionId });
       } catch {}
     } catch (err) {
